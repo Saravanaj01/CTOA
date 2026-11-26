@@ -1,0 +1,16 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="CTOA-Test-Suite" >
+    <listeners>
+        <listener class-name="org.testng.reporters.EmailableReporter2" />
+        <listener class-name="com.clinicaltrail.util.MyTransformer" />
+    </listeners>
+    <test name="CTOA Test Cases" >
+        <classes>
+            <class name="testcases.TC_001_VerifyLoginPageUITest" />
+            <class name="testcases.TC_002_VerifySignInPageUITest" />
+            <class name="testcases.TC_003_VerifyUserLoginUITest" />
+            <class name="testcases.TC_004_VerifySubjectLoginTest" />
+            <class name="testcases.TC_005_VerifySubjectLoginTest_DataProv" />
+        </classes>
+    </test>
+</suite>
