@@ -44,7 +44,7 @@ public class TC_005_VerifySubjectLoginTest_DataProv extends TestBase {
 
     @BeforeMethod
     public void setUp(){
-        intialization();
+        initialization();
         loginPage = new LoginPage();
     }
 

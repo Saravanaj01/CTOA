@@ -3,6 +3,7 @@
     <listeners>
         <listener class-name="org.testng.reporters.EmailableReporter2" />
         <listener class-name="com.clinicaltrail.util.MyTransformer" />
+        <listener class-name="io.qameta.allure.testng.AllureTestNg" />
     </listeners>
     <test name="CTOA Test Cases" >
         <classes>

@@ -1,5 +1,6 @@
 package com.clinicaltrail.util;
 
+import io.qameta.allure.Allure;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.OutputType;
@@ -7,6 +8,7 @@ import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 
 import java.io.File;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -26,6 +28,11 @@ public class ScreenshotUtil {
             Path dest = dir.resolve(screenshotName + "_" + System.currentTimeMillis() + ".png");
             Files.copy(src.toPath(), dest, StandardCopyOption.REPLACE_EXISTING);
             log.info("Screenshot saved: {}", dest.toAbsolutePath());
+
+            // Attach the same image to the Allure report under the current test
+            try (InputStream png = Files.newInputStream(dest)) {
+                Allure.addAttachment(screenshotName, "image/png", png, "png");
+            }
 
             /*
 

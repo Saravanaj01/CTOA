@@ -26,38 +26,34 @@ public class TC_004_VerifySubjectLoginTest extends TestBase {
         super();
     }
 
-    private void step(int stepNo, String description) {
-        log.info("Step {} - {}", stepNo, description);
-    }
-
     @BeforeMethod
     public void setUp(){
-        intialization();
+        initialization();
         loginPage = new LoginPage();
     }
 
     @Test
     public void verifySubjectLoginTest(){
 
-        step(1, "Access the url " + prop.getProperty("url"));
-
-        step(2, "Click on Login as Subject");
+        log.info("Click on Login as Subject");
         loginPage.clickSubjectLogin();
         subjectSignin = new SubjectSignin();
 
-        step(3, "Read the Subject email and password and fill it");
+        log.info("Read the Subject email and password");
         String username = ExcelUtil1.getCellData("Subject", "Username", 2);
         String password = ExcelUtil1.getCellData("Subject", "Password", 2);
+
+        log.info("Enter Subject email and password");
         subjectSignin.enterUsername(username);
         subjectSignin.enterPassword(password);
 
-        step(4, "Click on Signin");
+        log.info("Click on Signin");
         subjectSignin.clickSignin();
 
-        step(5, "Verify 'Your Studies' text is shown in the page");
+        log.info("Verify 'Your Studies' text is shown in the page");
         studiesPage = new StudiesPage();
         ScreenshotUtil.captureScreenshot(driver, TCNAME, "step5_your_studies");
-        Assert.assertTrue(studiesPage.isYourStudiesDisplayed(), "Step 5: 'Your Studies' text is not displayed");
+        Assert.assertTrue(studiesPage.isYourStudiesDisplayed(), "'Your Studies' text is not displayed");
     }
 
     @AfterMethod

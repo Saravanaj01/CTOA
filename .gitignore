@@ -46,6 +46,10 @@ build/
 
 ### Skip Logs ####
 /logs
+
+### Skip allure report ###
+/allure-results
+
 # Compiled class file
 *.class
 

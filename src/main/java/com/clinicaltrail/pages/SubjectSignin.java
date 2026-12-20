@@ -19,22 +19,22 @@ public class SubjectSignin extends TestBase {
 
     //Page factory
     @FindBy(xpath = "//h2[normalize-space()='Subject sign in']")
-    WebElement subtitle;
+    private WebElement subtitle;
 
     @FindBy(id = "login-identifier")
-    WebElement username;
+    private WebElement username;
 
     @FindBy(id = "login-password")
-    WebElement password;
+    private WebElement password;
 
     @FindBy(xpath = "//button[text()='Sign in']")
-    WebElement submitBtn;
+    private WebElement submitBtn;
 
     @FindBy(xpath = "//button[contains(.,'Forgot password')]")
-    WebElement forgotPwd;
+    private WebElement forgotPwd;
 
     @FindBy(xpath = "//a[contains(.,'Back to sign in options')]")
-    WebElement goBack;
+    private WebElement goBack;
 
     public SubjectSignin(){
         PageFactory.initElements(driver, this);
@@ -47,8 +47,6 @@ public class SubjectSignin extends TestBase {
             new WebDriverWait(driver, Duration.ofSeconds(ScreenshotUtil.Implicit_Wait))
                     .ignoring(NoSuchElementException.class)
                     .until(ExpectedConditions.visibilityOf(subtitle));
-//            new WebDriverWait(driver, Duration.ofSeconds(10))
-//                    .until(ExpectedConditions.)
             return true;
         }catch (TimeoutException e){
             return false;
@@ -72,42 +70,23 @@ public class SubjectSignin extends TestBase {
     }
 
     public void enterUsername(String value){
-        log.info("Entering subject username");
+        log.info("log - Entering subject username");
         username.sendKeys(value);
     }
 
     public void enterPassword(String value){
-        log.info("Entering subject password");
+        log.info("log - Entering subject password");
         password.sendKeys(value);
     }
 
     public void clickSignin(){
-        log.info("Clicking 'Sign in' on Subject sign in page");
+        log.info("log - Clicking 'Sign in' on Subject sign in page");
         submitBtn.click();
     }
 
     public void clickGoBack(){
-        log.info("Clicking 'Back to sign in options' on Subject sign in page");
+        log.info("log - Clicking 'Back to sign in options' on Subject sign in page");
         goBack.click();
     }
 
 }
-
-
-/* WebDriverWait wait;
-inside constructor ->
-public SubjectSignin(){
-this.wait = new WebDriverWait(driver, Duration.ofSeconds(10);
-        PageFactory.initElements(driver, this);
-    }
-inside action ->
-
-public boolean isSubtitleDisplayed(){
-        try{
-           wait.until(ExpectedConditions.visibilityOf(subtitle));
-            return true;
-        }catch (TimeoutException e){
-            return false;
-        }
-    }
- */

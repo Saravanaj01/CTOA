@@ -12,6 +12,7 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 public class TC_003_VerifyUserLoginUITest extends TestBase {
+
     private static final Logger log = LogManager.getLogger(TC_003_VerifyUserLoginUITest.class);
 
     LoginPage loginPage;
@@ -23,13 +24,9 @@ public class TC_003_VerifyUserLoginUITest extends TestBase {
         super();
     }
 
-    private void step(int stepNo, String description) {
-        log.info("Step {} - {}", stepNo, description);
-    }
-
     @BeforeMethod
     public void setUp(){
-        intialization();
+        initialization();
         loginPage = new LoginPage();
         loginPage.clickUserLogin();
         userSignin = new UserSignin();
@@ -38,28 +35,27 @@ public class TC_003_VerifyUserLoginUITest extends TestBase {
     @Test(priority = 1)
     public void validateUserLoginPageUITest() throws InterruptedException {
 
-        step(1, "Verify Sign in Text is displayed");
+        log.info("Verify the sign in text");
         Assert.assertTrue(userSignin.isSigninTextDisplayed(), "Signin text is not displayed");
         ScreenshotUtil.captureScreenshot(driver, TCNAME, "User login page screenshot");
 
-        step(2, "Verify userName field is displayed");
+        log.info("Verify the username text");
         Assert.assertTrue(userSignin.isUsernameDisplayed(), "userName field is not displayed");
 
-        step(3, "Verify password field is displayed");
+        log.info("Verify the password text");
         Assert.assertTrue(userSignin.isPasswordDisplayed(), "password field is not displayed");
 
-        step(4, "Verify signin button is displayed");
+        log.info("Verify the submit button");
         Assert.assertTrue(userSignin.isSubmitBtnDisplayed(), "signin button is not displayed");
 
-        step(5, "Verify forgot password button is displayed");
+        log.info("Verify the forgot password link");
         Assert.assertTrue(userSignin.isForgotPwdDisplayed(), "forgot pwd link is not displayed");
 
         Thread.sleep(2000);
 
-        step(6, "Click on the back to sign in button");
         userSignin.clickGoBack();
 
-        step(7, "Verify user is redirected to the Signin page");
+        log.info("Verify user is redirected to the Signin page");
         Assert.assertTrue(loginPage.userLoginLink(), "user login option is not showing");
     }
 

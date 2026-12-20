@@ -1,6 +1,9 @@
 package com.clinicaltrail.pages;
 
 import com.clinicaltrail.base.TestBase;
+
+import io.qameta.allure.Step;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.By;
@@ -27,34 +30,41 @@ public class LoginPage extends TestBase {
 
     //Actions:
 
+    @Step("validating the login page title")
     public String validateLoginPageTitle(){
         return driver.getTitle();
     }
 
+    @Step("validating the sign in text")
     public boolean validateSigninText(){
         return signInText.isDisplayed();
     }
 
+    @Step("validating the user login text")
     public boolean userLoginLink(){
         return userLogin.isDisplayed();
     }
 
+    @Step("validating the subject login text")
     public boolean subjectLoginLink(){
         return subjectLogin.isDisplayed();
     }
 
+    @Step("Click on user login")
     public void clickUserLogin(){
-        log.info("Clicking 'Login as User'");
+        log.info("log - Clicking 'Login as User'");
         userLogin.click();
     }
 
+    @Step("Click on subject login")
     public void clickSubjectLogin(){
-        log.info("Clicking 'Login as Subject'");
+        log.info("log - Clicking 'Login as Subject'");
         subjectLogin.click();
     }
 
+    @Step("Click on go back")
     public void clickGoBack(){
-        log.info("Clicking 'Back to sign in options'");
+        log.info("log - Clicking 'Back to sign in options'");
         WebElement goBack = driver.findElement(By.xpath("//a[contains(.,'Back to sign in options')]"));
         goBack.click();
     }

@@ -24,21 +24,21 @@ public class TestBase {
 
     public TestBase(){
         try{
+            log.info("log - reading config.prop");
             prop = new Properties();
             FileInputStream fis = new FileInputStream("E:/My Files/Clinical Trail Outcome Assessment-Automation/CTOA/src/main/java/com/clinicaltrail/config/config.properties");
-            //E:/My Files/Clinical Trail Outcome Assessment-Automation/CTOA/src/main/java/com/clinicaltrail/config/config.properties
             prop.load(fis);
 
         }catch (FileNotFoundException e){
-            log.error("config.properties not found", e);
+            log.error("log - config.properties not found", e);
         }catch (IOException e){
-            log.error("Failed to read config.properties", e);
+            log.error("log - Failed to read config.properties", e);
         }
     }
 
-    public static void intialization(){
+    public static void initialization(){
         String browserName = prop.getProperty("browser");
-        log.info("Initializing browser: {}", browserName);
+        log.info("log - Initializing browser", browserName);
 
         if(browserName.equalsIgnoreCase("chrome")){
             driver = new ChromeDriver();
@@ -47,7 +47,7 @@ public class TestBase {
         } else if (browserName.equalsIgnoreCase("firefox")){
             driver = new FirefoxDriver();
         } else {
-            log.error("Invalid browser in config.properties: {}", browserName);
+            log.error("log - Invalid browser in config.properties: {}", browserName);
         }
         driver = new EventFiringDecorator<WebDriver>(new WebDriverLogger()).decorate(driver);
         driver.manage().window().maximize();
@@ -55,7 +55,8 @@ public class TestBase {
         driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(ScreenshotUtil.Page_Load_Timeout));
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(ScreenshotUtil.Implicit_Wait));
 
-        log.info("Opening URL: {}", prop.getProperty("url"));
+        // log.info("log - Reading url from property file", prop.getProperty("url"));
+        log.info("log - Launching the url in browser");
         driver.get(prop.getProperty("url"));
     }
 }

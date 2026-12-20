@@ -5,6 +5,10 @@ import com.clinicaltrail.pages.LoginPage;
 import com.clinicaltrail.pages.SubjectSignin;
 import com.clinicaltrail.pages.UserSignin;
 import com.clinicaltrail.util.ScreenshotUtil;
+import io.qameta.allure.Description;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Story;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.testng.Assert;
@@ -25,30 +29,31 @@ public class TC_001_VerifyLoginPageUITest extends TestBase {
         super(); //call super class constructor
     }
 
-    private void step(int stepNo, String description) {
-        log.info("TC - "+TCNAME+" - Step {} - {}", stepNo, description);
-    }
-
     @BeforeMethod
     public void setUp(){
-        intialization();
+        initialization();
         loginPage = new LoginPage();
     }
 
-    @Test(priority = 1)
+    @Test(priority = 1, description = "Verify all the components are showing in the login page")
+    @Severity(SeverityLevel.NORMAL)
+    @Description("tc desc - Verify all the components are showing in the login page")
+    @Story("Story name : to check login pg title")
+
     public void validateLoginPageUITest(){
-        step(1, "Verify the page title");
+
+        log.info("log - validate Login Page Title");
         Assert.assertEquals(loginPage.validateLoginPageTitle(), "Clinical Trial Outcome Assessment",
                 "Step 1 : Page title is not matching");
         ScreenshotUtil.captureScreenshot(driver, TCNAME, "Step 1 - Page title verification");
 
-        step(2, "Verify Sign in text is displayed");
+        log.info("log - validate Signin Text");
         Assert.assertTrue(loginPage.validateSigninText(), "Sign in text is not showing");
 
-        step(3, "Verify the Login as User option");
+        log.info("log - validate user Login Link");
         Assert.assertTrue(loginPage.userLoginLink(), "Login as User option is not showing");
 
-        step(4, "Verify the Login as Subject option");
+        log.info("log - validate subject Login Link");
         Assert.assertTrue(loginPage.subjectLoginLink(), "Login as Subject option is not showing");
     }
 
